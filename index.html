@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Food Vocabulary — Match Up (Instrucciones en español)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:        #171313;
+    --red:        #F1414D;
+    --red-deep:   #D22A36;
+    --pink:       #F8B3B8;
+    --pink-soft:  #FDE6E8;
+    --white:      #FFFFFF;
+    --gray:       #8B7F81;
+    --green:      #2FAE63;
+    --gold:       #E8A33D;
+    --r-lg: 26px;
+    --r-md: 16px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  html,body{ height:100%; }
+
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--white);
+    color:var(--ink);
+    min-height:100vh;
+    padding:36px 18px;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  .bg-blob{ position:fixed; border-radius:50%; filter:blur(60px); z-index:0; opacity:0.7; }
+  .bg-blob.b1{ width:360px; height:360px; background:var(--pink-soft); top:-140px; right:-120px; }
+  .bg-blob.b2{ width:320px; height:320px; background:var(--pink-soft); bottom:-140px; left:-120px; }
+
+  .stage{ max-width:640px; margin:0 auto; position:relative; z-index:1; }
+
+  .header-row{ display:flex; align-items:center; gap:10px; margin-bottom:26px; }
+  .m1-badge{
+    width:44px; height:44px; border-radius:12px;
+    background:var(--red); color:var(--white);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Poppins',sans-serif; font-weight:800; font-size:16px;
+    box-shadow:0 6px 12px -4px rgba(241,65,77,0.55);
+  }
+  .m1-label{ font-family:'Poppins',sans-serif; font-weight:800; font-size:16px; color:var(--ink); }
+  .m1-label span{ color:var(--red); }
+
+  .screen{ display:none; }
+  .screen.active{ display:block; animation:fadeUp .45s ease both; }
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(12px); } to{ opacity:1; transform:translateY(0); } }
+
+  /* ---------- WELCOME ---------- */
+  .welcome{ text-align:center; padding:36px 18px 10px; }
+  .eyebrow-pill{
+    display:inline-flex; align-items:center; gap:7px;
+    background:var(--ink); color:var(--white);
+    font-family:'Inter',sans-serif; font-weight:700; font-size:12px;
+    letter-spacing:0.1em; text-transform:uppercase;
+    padding:9px 18px; border-radius:999px; margin-bottom:26px;
+  }
+  h1.title{
+    position:relative; display:inline-block;
+    font-family:'Poppins',sans-serif; font-weight:900;
+    font-size:clamp(30px,7.5vw,52px);
+    text-transform:uppercase; color:var(--ink);
+    letter-spacing:-0.01em; line-height:1.05; margin-bottom:22px;
+  }
+  h1.title::after{
+    content:""; position:absolute; left:2%; right:2%; bottom:-8px;
+    height:15px; background:var(--red); border-radius:8px;
+  }
+  p.lead{ font-size:17px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+  p.sub-lead{ font-size:14px; color:var(--gray); margin-bottom:30px; }
+
+  .preview-row{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:32px; }
+  .chip-preview{
+    position:relative;
+    font-family:'Inter',sans-serif; font-weight:700; font-size:14px;
+    background:var(--white); color:var(--ink);
+    border:2.5px solid var(--red); border-radius:14px; padding:12px 18px;
+    display:inline-flex; align-items:center; gap:7px;
+  }
+  .chip-preview::before{
+    content:""; position:absolute; left:18px; bottom:-9px;
+    border-left:8px solid transparent; border-right:8px solid transparent; border-top:8px solid var(--red);
+  }
+  .chip-preview::after{
+    content:""; position:absolute; left:20px; bottom:-6px;
+    border-left:6px solid transparent; border-right:6px solid transparent; border-top:6px solid var(--white);
+  }
+
+  .info-box{
+    text-align:left; background:var(--pink-soft); border:2.5px dashed var(--pink);
+    border-radius:var(--r-md); padding:18px 20px; margin:0 0 34px;
+    font-size:13.5px; color:var(--ink); line-height:1.55;
+  }
+  .info-box strong{ color:var(--red-deep); }
+  .info-box ol{ margin:10px 0 0 18px; padding:0; }
+  .info-box li{ margin-bottom:4px; }
+  .info-note{ font-size:12.5px; color:var(--gray); font-style:italic; margin-top:12px; }
+
+  .btn{
+    font-family:'Inter',sans-serif; font-weight:700; font-size:15px;
+    border-radius:999px; padding:17px 32px; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    border:none;
+  }
+  .btn:focus-visible{ outline:3px solid var(--pink); outline-offset:3px; }
+  .btn-primary{
+    background:var(--red); color:var(--white);
+    border:3px solid var(--ink); box-shadow:4px 5px 0 var(--ink);
+    width:100%; max-width:340px;
+  }
+  .btn-primary:hover{ transform:translate(-2px,-2px); box-shadow:6px 7px 0 var(--ink); }
+  .btn-primary:active{ transform:translate(1px,2px); box-shadow:2px 2px 0 var(--ink); }
+  .btn-primary:disabled{ background:var(--pink); border-color:var(--pink); box-shadow:none; cursor:not-allowed; transform:none; }
+
+  /* ---------- GAME TOP BAR ---------- */
+  .game-top{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:10px; margin-bottom:20px; flex-wrap:wrap;
+  }
+  .q-count{
+    font-family:'Inter',sans-serif; font-weight:700; font-size:12.5px;
+    letter-spacing:0.04em; color:var(--gray); text-transform:uppercase;
+  }
+  .score-badge{
+    font-family:'Inter',sans-serif; font-weight:800; font-size:13px;
+    color:var(--red); background:var(--white);
+    border:2.5px solid var(--red); padding:8px 16px; border-radius:999px; white-space:nowrap;
+  }
+
+  /* ---------- ACTIVITY CARD ---------- */
+  .card{
+    background:var(--white); border:3px solid var(--ink); border-radius:var(--r-lg);
+    box-shadow:9px 10px 0 var(--red); padding:28px 24px; margin-bottom:20px;
+  }
+  .card-label{
+    font-family:'Inter',sans-serif; font-weight:800; font-size:14px;
+    letter-spacing:0.04em; text-transform:uppercase; color:var(--red); margin-bottom:8px;
+  }
+  .card-sub{ font-size:14px; color:var(--gray); margin-bottom:20px; }
+
+  /* ---------- FEEDBACK BANNER ---------- */
+  .fb-banner{
+    text-align:center; min-height:24px; margin-bottom:12px;
+    font-family:'Inter',sans-serif; font-weight:800; font-size:13.5px;
+    opacity:0; transition:opacity .18s ease;
+  }
+  .fb-banner.show{ opacity:1; }
+  .fb-banner.correct{ color:var(--green); }
+  .fb-banner.wrong{ color:var(--red-deep); }
+
+  /* ---------- MATCH COLUMNS ---------- */
+  .match-columns{ display:flex; gap:14px; }
+  .match-columns.shake-wrong{ animation:shake .4s ease; }
+  @keyframes shake{
+    10%,90%{ transform:translateX(-2px); }
+    20%,80%{ transform:translateX(4px); }
+    30%,50%,70%{ transform:translateX(-7px); }
+    40%,60%{ transform:translateX(7px); }
+  }
+  .match-col{ flex:1; display:flex; flex-direction:column; gap:9px; min-width:0; }
+  .col-title{
+    font-family:'Inter',sans-serif; font-weight:800; font-size:11px;
+    letter-spacing:0.06em; text-transform:uppercase; color:var(--red-deep); margin-bottom:2px;
+    text-align:center;
+  }
+
+  .word-card{
+    display:flex; align-items:center; justify-content:space-between; gap:6px;
+    background:var(--white); border:2.5px solid var(--ink); border-radius:12px;
+    padding:10px 10px 10px 14px; cursor:pointer;
+    font-family:'Inter',sans-serif; font-weight:800; font-size:11.5px; text-transform:uppercase;
+    letter-spacing:0.01em; box-shadow:2px 3px 0 var(--pink);
+    transition:transform .12s ease, box-shadow .12s ease, background .12s ease, opacity .2s ease;
+  }
+  .word-card:hover:not(.matched){ transform:translateY(-2px); }
+  .word-card.selected{ border-color:var(--red); background:var(--pink-soft); box-shadow:2px 3px 0 var(--red); }
+  .word-card.matched{ opacity:0.4; cursor:default; background:var(--pink-soft); border-color:var(--green); box-shadow:none; }
+  .mini-listen{
+    flex:0 0 auto; width:24px; height:24px; border-radius:50%; border:none;
+    background:var(--ink); color:var(--white); font-size:11px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .mini-listen.speaking{ animation:speakPulse .7s ease-in-out infinite; }
+  @keyframes speakPulse{ 0%,100%{ opacity:1;} 50%{ opacity:.6;} }
+
+  .photo-card{
+    position:relative; aspect-ratio:1/1; border-radius:12px; overflow:hidden;
+    border:2.5px solid var(--ink); cursor:pointer; background:var(--pink-soft);
+    box-shadow:2px 3px 0 var(--pink);
+    transition:transform .12s ease, box-shadow .12s ease, opacity .2s ease;
+  }
+  .photo-card:hover:not(.matched){ transform:translateY(-2px); }
+  .photo-card img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .photo-card.selected{ border-color:var(--red); box-shadow:0 0 0 4px rgba(241,65,77,0.3); }
+  .photo-card.matched{ opacity:0.4; cursor:default; }
+  .photo-card.matched::after{
+    content:'✓'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    background:rgba(47,174,99,0.82); color:var(--white); font-size:26px; font-weight:900;
+    font-family:'Poppins',sans-serif;
+  }
+
+  /* ---------- FINAL ---------- */
+  .final-card{ text-align:center; padding:44px 30px 38px; }
+  .trophy-wrap{
+    width:84px; height:84px; margin:0 auto 20px; background:var(--red); border-radius:22px;
+    border:3px solid var(--ink); display:flex; align-items:center; justify-content:center;
+    box-shadow:4px 5px 0 var(--pink); transform:rotate(-4deg);
+    animation:trophyPop .6s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes trophyPop{ 0%{ transform:scale(0) rotate(-24deg);} 100%{ transform:scale(1) rotate(-4deg);} }
+  .trophy-wrap svg{ width:40px; height:40px; }
+  h2.final-title{ font-family:'Poppins',sans-serif; font-weight:900; text-transform:uppercase; font-size:24px; margin-bottom:6px; }
+  p.final-sub{ color:var(--gray); font-size:14px; margin-bottom:22px; }
+  .level-badge{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Poppins',sans-serif; font-weight:800; font-size:15px;
+    background:var(--pink-soft); color:var(--red-deep); border:2.5px solid var(--pink);
+    padding:10px 20px; border-radius:999px; margin-bottom:24px;
+  }
+  .final-stats-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 0 26px; }
+  .final-stat{ background:var(--pink-soft); border:2px solid var(--pink); border-radius:var(--r-md); padding:14px 10px; text-align:center; }
+  .final-stat-value{ font-family:'Poppins',sans-serif; font-weight:900; font-size:22px; color:var(--red); }
+  .final-stat-label{ font-family:'Inter',sans-serif; font-weight:700; font-size:10.5px; letter-spacing:0.05em; text-transform:uppercase; color:var(--gray); margin-top:2px; }
+  .final-btn-row{ display:flex; flex-direction:column; gap:12px; align-items:center; }
+  .final-btn-row .btn{ width:100%; max-width:340px; }
+
+  @media (max-width:480px){
+    .card{ padding:20px 14px; }
+    .final-card{ padding:36px 18px 30px; }
+    .welcome{ padding:26px 6px 6px; }
+    .word-card{ font-size:10px; padding:9px 7px 9px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-blob b1" aria-hidden="true"></div>
+<div class="bg-blob b2" aria-hidden="true"></div>
+
+<audio id="tts-audio" preload="none" style="display:none;"></audio>
+
+<div class="stage">
+
+  <div class="header-row">
+    <div class="m1-badge">M1</div>
+    <div class="m1-label">MODULE <span>1</span></div>
+  </div>
+
+  <!-- ============ WELCOME SCREEN ============ -->
+  <section class="screen active" id="screen-welcome">
+    <div class="welcome">
+      <div class="eyebrow-pill">✦ Match Up</div>
+      <h1 class="title">Food Vocabulary</h1>
+      <p class="lead">Une cada alimento con su fotografía real.</p>
+      <p class="sub-lead">Toca una palabra y luego la foto que le corresponde.</p>
+
+      <div class="preview-row" aria-hidden="true">
+        <div class="chip-preview">BREAD</div>
+        <div class="chip-preview">🔗</div>
+        <div class="chip-preview">📷</div>
+      </div>
+
+      <div class="info-box">
+        <strong>Instrucciones:</strong>
+        <ol>
+          <li>Toca un <strong>alimento</strong> en la columna izquierda.</li>
+          <li>Luego toca la <strong>fotografía</strong> de la columna derecha que le corresponda.</li>
+          <li>Toca el ícono 🔊 junto a cada palabra para escuchar su pronunciación.</li>
+          <li>Si el par es correcto, quedará marcado con ✓.</li>
+          <li>Si te equivocas, ambas tarjetas se desmarcan para que lo intentes de nuevo.</li>
+          <li>Completa las <strong>10 parejas</strong> para terminar la actividad.</li>
+        </ol>
+        <div class="info-note">Los audios usan una voz natural en inglés americano.</div>
+      </div>
+
+      <button class="btn btn-primary" id="btn-start">
+        EMPEZAR
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ ACTIVITY SCREEN ============ -->
+  <section class="screen" id="screen-activity">
+    <div class="game-top">
+      <div class="q-count" id="q-count">PAREJAS: 0 DE 10</div>
+      <div class="score-badge">PUNTOS: <span id="score-value">0</span>/10</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Match Up</div>
+      <div class="card-sub">Toca un alimento y su fotografía para unirlos.</div>
+
+      <div class="fb-banner" id="fb-banner"></div>
+
+      <div class="match-columns" id="match-columns">
+        <div class="match-col">
+          <div class="col-title">Alimento</div>
+          <div id="words-col"></div>
+        </div>
+        <div class="match-col">
+          <div class="col-title">Fotografía</div>
+          <div id="photos-col"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL SCREEN ============ -->
+  <section class="screen" id="screen-final">
+    <div class="card final-card">
+      <div class="trophy-wrap">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 01-10 0V4z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7 5H4a1 1 0 00-1 1v1a4 4 0 004 4M17 5h3a1 1 0 011 1v1a4 4 0 01-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2 class="final-title">¡Completaste el Match Up!</h2>
+      <p class="final-sub">Uniste los 10 alimentos con su fotografía.</p>
+
+      <div class="level-badge" id="level-badge">🌱 Principiante</div>
+
+      <div class="final-stats-grid">
+        <div class="final-stat">
+          <div class="final-stat-value" id="final-attempts">0</div>
+          <div class="final-stat-label">Intentos totales</div>
+        </div>
+        <div class="final-stat">
+          <div class="final-stat-value" id="final-pairs">0/10</div>
+          <div class="final-stat-label">Parejas correctas</div>
+        </div>
+      </div>
+
+      <div class="final-btn-row">
+        <button class="btn btn-primary" id="btn-retry">JUGAR DE NUEVO</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+
+  /* ---- Same 10-item Food Vocabulary set as food_vocabulary_quiz.html (bread, spaghetti,
+     salad, ice cream, cheese, juice, water, rice, pizza, banana), reusing those already-
+     verified real Pexels photos. Per "No me gusto. Hazme una de unir. Sobre el mismo tema"
+     (I didn't like it [the Quiz]. Make me one of "unir"/joining. Same theme.), this build
+     swaps the Quiz mechanic for a genuinely different one: tap-to-select-then-tap-to-pair
+     Match Up (adapted from jobs_matchup.html's engine), where the student literally "unes"
+     (joins) a word card to its matching photo card. This request did NOT include the
+     voice-recording clause, so — unlike jobs_matchup.html — there is no mic/recording step
+     here: a correct match just locks briefly with a green check and a "¡Correcto!" banner,
+     then the board unlocks automatically to keep the pace brisk, distinct from every other
+     matching mechanic already built this session (the memory-flip Matching Pairs and the
+     persistent-word-bank Find the Match). Food items have no inherent gender, so a single
+     consistent natural voice is used, same as food_vocabulary_quiz.html. ---- */
+  const FOODS = [
+    { id:'bread',     word:'BREAD',     img:'https://images.pexels.com/photos/2942327/pexels-photo-2942327.jpeg?auto=compress&cs=tinysrgb&w=600' },
+    { id:'spaghetti', word:'SPAGHETTI', img:'https://images.pexels.com/photos/546945/pexels-photo-546945.jpeg?auto=compress&cs=tinysrgb&w=600' },
+    { id:'salad',     word:'SALAD',     img:'https://images.pexels.com/photos/406152/pexels-photo-406152.jpeg?auto=compress&cs=tinysrgb&w=600' },
+    { id:'icecream',  word:'ICE CREAM', img:'https://images.pexels.com/photos/13010794/pexels-photo-13010794.jpeg?auto=compress&cs=tinysrgb&w=600' },
+    { id:'cheese',    word:'CHEESE',    img:'https://images.pexels.com/photos/773253/pexels-photo-773253.jpeg?auto=compress&cs=tinysrgb&w=600' },
+    { id:'juice',     word:'JUICE',     img:'https://images.pexels.com/photos/6416553/pexels-photo-6416553.jpeg?auto=compress&cs=tinysrgb&w=600' },
+    { id:'water',     word:'WATER',     img:'https://images.pexels.com/photos/3054292/pexels-photo-3054292.jpeg?auto=compress&cs=tinysrgb&w=600' },
+    { id:'rice',      word:'RICE',      img:'https://images.pexels.com/photos/1311771/pexels-photo-1311771.jpeg?auto=compress&cs=tinysrgb&w=600' },
+    { id:'pizza',     word:'PIZZA',     img:'https://images.pexels.com/photos/842519/pexels-photo-842519.jpeg?auto=compress&cs=tinysrgb&w=600' },
+    { id:'banana',    word:'BANANA',    img:'https://images.pexels.com/photos/2964916/pexels-photo-2964916.jpeg?auto=compress&cs=tinysrgb&w=600' }
+  ];
+
+  let wordsOrder = [];
+  let photosOrder = [];
+  let selectedWord = null;
+  let selectedPhoto = null;
+  let matched = new Set();
+  let boardLocked = false;
+  let attempts = 0;
+
+  const screens = {
+    welcome: document.getElementById('screen-welcome'),
+    activity: document.getElementById('screen-activity'),
+    final: document.getElementById('screen-final')
+  };
+
+  const qCount = document.getElementById('q-count');
+  const scoreValue = document.getElementById('score-value');
+  const matchColumns = document.getElementById('match-columns');
+  const wordsCol = document.getElementById('words-col');
+  const photosCol = document.getElementById('photos-col');
+  const fbBanner = document.getElementById('fb-banner');
+  const btnStart = document.getElementById('btn-start');
+  const btnRetry = document.getElementById('btn-retry');
+
+  /* ---------------- Natural human-voice pronunciation ---------------- */
+  const ttsAudio = document.getElementById('tts-audio');
+  const NEURAL_VOICE = 'Joanna';
+  let neuralOk = true;
+
+  let bestVoice = null;
+  function pickBestVoice(){
+    if(!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    if(!voices.length) return null;
+    const priorityNames = [/Google US English/i, /Samantha/i, /Natural/i, /Aria/i, /Jenny/i, /Microsoft.*Online.*English/i];
+    for(const rx of priorityNames){
+      const v = voices.find(v => rx.test(v.name) && v.lang.startsWith('en'));
+      if(v) return v;
+    }
+    const enUS = voices.find(v => v.lang === 'en-US');
+    if(enUS) return enUS;
+    const anyEn = voices.find(v => v.lang && v.lang.startsWith('en'));
+    return anyEn || voices[0];
+  }
+  if('speechSynthesis' in window){
+    bestVoice = pickBestVoice();
+    window.speechSynthesis.onvoiceschanged = function(){ bestVoice = pickBestVoice(); };
+  }
+
+  function fallbackSpeak(text, onEnd, btnEl){
+    if(!('speechSynthesis' in window)){ if(btnEl) btnEl.classList.remove('speaking'); if(onEnd) onEnd(); return; }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    if(bestVoice) utter.voice = bestVoice;
+    utter.rate = 0.9;
+    utter.pitch = 1.0;
+    utter.volume = 1;
+    utter.onend = function(){ if(btnEl) btnEl.classList.remove('speaking'); if(onEnd) onEnd(); };
+    utter.onerror = function(){ if(btnEl) btnEl.classList.remove('speaking'); if(onEnd) onEnd(); };
+    window.speechSynthesis.speak(utter);
+  }
+
+  function speakText(text, onEnd, btnEl){
+    let finished = false;
+    const finish = function(){
+      if(finished) return;
+      finished = true;
+      if(btnEl) btnEl.classList.remove('speaking');
+      if(onEnd) onEnd();
+    };
+    if(!neuralOk){ fallbackSpeak(text, finish, btnEl); return; }
+
+    const url = 'https://api.streamelements.com/kappa/v2/speech?voice=' + NEURAL_VOICE + '&text=' + encodeURIComponent(text);
+
+    let settled = false;
+    const safety = setTimeout(function(){
+      if(!settled){ settled = true; neuralOk = false; try{ ttsAudio.pause(); }catch(e){} fallbackSpeak(text, finish, btnEl); }
+    }, 3500);
+
+    ttsAudio.onended = function(){ if(settled) return; settled = true; clearTimeout(safety); finish(); };
+    ttsAudio.onerror = function(){ if(settled) return; settled = true; clearTimeout(safety); neuralOk = false; fallbackSpeak(text, finish, btnEl); };
+
+    try{
+      ttsAudio.src = url;
+      const p = ttsAudio.play();
+      if(p && p.catch){
+        p.catch(function(){ if(settled) return; settled = true; clearTimeout(safety); neuralOk = false; fallbackSpeak(text, finish, btnEl); });
+      }
+    }catch(e){
+      if(!settled){ settled = true; clearTimeout(safety); neuralOk = false; fallbackSpeak(text, finish, btnEl); }
+    }
+  }
+
+  /* ---------------- Helpers ---------------- */
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+    return a;
+  }
+
+  function showBanner(text, kind){
+    fbBanner.textContent = text;
+    fbBanner.className = 'fb-banner show ' + kind;
+    clearTimeout(showBanner._t);
+    showBanner._t = setTimeout(function(){ fbBanner.classList.remove('show'); }, 1200);
+  }
+
+  /* ---------------- Rendering ---------------- */
+  function renderWords(){
+    wordsCol.innerHTML = '';
+    wordsOrder.forEach(item => {
+      const card = document.createElement('div');
+      const isMatched = matched.has(item.id);
+      card.className = 'word-card' + (isMatched ? ' matched' : '') + (selectedWord === item.id ? ' selected' : '');
+      card.dataset.foodId = item.id; /* testing hook only; not read by app logic */
+      card.innerHTML = `<span>${item.word}</span><button type="button" class="mini-listen" aria-label="Escuchar ${item.word}">🔊</button>`;
+      const listenBtn = card.querySelector('.mini-listen');
+      listenBtn.addEventListener('click', function(e){
+        e.stopPropagation();
+        listenBtn.classList.add('speaking');
+        speakText(item.word.toLowerCase(), null, listenBtn);
+      });
+      if(!isMatched && !boardLocked){
+        card.addEventListener('click', function(){ onSelectWord(item.id); });
+      }
+      wordsCol.appendChild(card);
+    });
+  }
+
+  function renderPhotos(){
+    photosCol.innerHTML = '';
+    photosOrder.forEach(item => {
+      const card = document.createElement('div');
+      const isMatched = matched.has(item.id);
+      card.className = 'photo-card' + (isMatched ? ' matched' : '') + (selectedPhoto === item.id ? ' selected' : '');
+      card.dataset.foodId = item.id; /* testing hook only; not read by app logic */
+      card.innerHTML = `<img src="${item.img}" alt="Fotografía real de ${item.word.toLowerCase()}." loading="lazy">`;
+      if(!isMatched && !boardLocked){
+        card.addEventListener('click', function(){ onSelectPhoto(item.id); });
+      }
+      photosCol.appendChild(card);
+    });
+  }
+
+  function onSelectWord(id){
+    if(boardLocked || matched.has(id)) return;
+    selectedWord = (selectedWord === id) ? null : id;
+    renderWords();
+    tryMatch();
+  }
+
+  function onSelectPhoto(id){
+    if(boardLocked || matched.has(id)) return;
+    selectedPhoto = (selectedPhoto === id) ? null : id;
+    renderPhotos();
+    tryMatch();
+  }
+
+  function tryMatch(){
+    if(!selectedWord || !selectedPhoto) return;
+    attempts++;
+
+    if(selectedWord === selectedPhoto){
+      const food = FOODS.find(f => f.id === selectedWord);
+      matched.add(selectedWord);
+      selectedWord = null;
+      selectedPhoto = null;
+
+      boardLocked = true;
+      renderWords();
+      renderPhotos();
+
+      qCount.textContent = `PAREJAS: ${matched.size} DE ${FOODS.length}`;
+      scoreValue.textContent = matched.size;
+      showBanner('¡Correcto! Buena pareja.', 'correct');
+      speakText(food.word.toLowerCase());
+
+      setTimeout(function(){
+        boardLocked = false;
+        if(matched.size >= FOODS.length){
+          endGame();
+        } else {
+          renderWords();
+          renderPhotos();
+        }
+      }, 650);
+    } else {
+      matchColumns.classList.add('shake-wrong');
+      showBanner('Esa pareja no es correcta.', 'wrong');
+      setTimeout(function(){
+        matchColumns.classList.remove('shake-wrong');
+        selectedWord = null;
+        selectedPhoto = null;
+        renderWords();
+        renderPhotos();
+      }, 500);
+    }
+  }
+
+  /* ---------------- Start / End game ---------------- */
+  function startGame(){
+    wordsOrder = shuffle(FOODS);
+    photosOrder = shuffle(FOODS);
+    selectedWord = null;
+    selectedPhoto = null;
+    matched = new Set();
+    boardLocked = false;
+    attempts = 0;
+    scoreValue.textContent = 0;
+    qCount.textContent = `PAREJAS: 0 DE ${FOODS.length}`;
+    fbBanner.className = 'fb-banner';
+    renderWords();
+    renderPhotos();
+  }
+
+  function computeLevel(att, total){
+    if(att === total) return '🏆 Emparejamiento Perfecto';
+    if(att <= total + 2) return '⭐ Muy Buen Nivel';
+    if(att <= total + 6) return '🎯 Buen Intento';
+    return '🌱 Sigue Practicando';
+  }
+
+  function endGame(){
+    screens.activity.classList.remove('active');
+    screens.final.classList.add('active');
+    document.getElementById('final-attempts').textContent = attempts;
+    document.getElementById('final-pairs').textContent = matched.size + '/' + FOODS.length;
+    document.getElementById('level-badge').textContent = computeLevel(attempts, FOODS.length);
+  }
+
+  btnStart.addEventListener('click', function(){
+    screens.welcome.classList.remove('active');
+    screens.activity.classList.add('active');
+    startGame();
+  });
+
+  btnRetry.addEventListener('click', function(){
+    screens.final.classList.remove('active');
+    screens.activity.classList.add('active');
+    startGame();
+  });
+
+})();
+</script>
+
+</body>
+</html>
